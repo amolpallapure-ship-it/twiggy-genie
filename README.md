@@ -272,3 +272,84 @@ python tests/provider_mock.py
 
 
 The competition sample includes known conflicts: the named restaurant in case 6 is absent, the high-value office order conflicts with the saved budget in case 5, and four cases have no matching safe option. Keep these failures visible and offer alternatives without silently weakening constraints.
+
+
+## Developer Contributions
+
+The project was developed through an iterative, AI-assisted engineering workflow. My contributions focused on requirement analysis, integration, testing, debugging, evaluation, deployment, and continuous improvement.
+
+### My Contributions
+
+- **Requirement Analysis:** Analysed the competition problem statement, mandatory requirements, evaluation criteria, dataset structure and expected MCP tool contracts.
+- **Development Planning:** Guided the development process based on competition priorities, functional requirements and observed failures.
+- **Environment Configuration:** Configured the Python development environment, Conda, project dependencies and local backend execution.
+- **LLM Integration:** Configured Gemini 3.5 Flash Lite using Google's OpenAI-compatible API and resolved model compatibility and connectivity issues.
+- **Functional Testing:** Tested authentication, food recommendations, multi-turn conversations, cart modifications, order confirmation and live order tracking.
+- **Safety Validation:** Tested allergen restrictions, dietary preferences, budget enforcement and attempts to bypass safety constraints.
+- **Debugging and Troubleshooting:** Identified contextual confirmation failures, misleading budget responses, inefficient catalogue searches and dish replacement issues.
+- **Network Troubleshooting:** Diagnosed and resolved proxy-related network failures affecting Gemini API connectivity.
+- **Evaluation-Driven Improvement:** Executed the official 40-intent evaluation suite, examined unsuccessful responses and provided feedback for successive implementation improvements.
+- **Regression Testing:** Integrated and tested three successive project updates to improve agent reliability, catalogue retrieval and provider-error recovery.
+- **Repository Management:** Organized the final source code, configured Git, excluded sensitive files and published the public GitHub repository.
+- **Cloud Deployment:** Configured environment variables and deployed the Docker-based application on Render.
+- **MCP Interoperability:** Resolved Node.js compatibility issues, configured MCP Inspector and successfully connected to the publicly deployed authenticated MCP server.
+- **Documentation:** Reviewed and updated project documentation, evaluation results, implementation decisions and known limitations.
+
+## AI Usage Log
+
+AI tools were used throughout development to accelerate implementation, assist technical decision-making and support debugging. AI-generated implementations were integrated and evaluated through manual testing and automated benchmarks.
+
+| AI Tool | Usage |
+|---|---|
+| ChatGPT | Requirement analysis, architecture design, source-code generation, debugging, guardrail implementation, evaluation scripts and documentation. |
+| Gemini 3.5 Flash Lite | Runtime language understanding, contextual conversations, tool selection and natural-language food ordering. |
+
+### AI-Assisted Development Process
+
+| Stage | AI Assistance | My Contribution |
+|---|---|---|
+| Planning | Architecture and implementation suggestions | Requirement interpretation and prioritization |
+| Implementation | Backend, frontend, MCP and agent code generation | Local setup, integration and execution |
+| Testing | Test-case generation and debugging suggestions | Manual testing and failure identification |
+| Optimization | Hybrid agent, catalogue search and recovery implementation | Benchmark execution, failure analysis and regression validation |
+| Deployment | Configuration and troubleshooting guidance | GitHub publication, Render deployment and MCP client configuration |
+| Documentation | README and architecture documentation assistance | Verification of results and project information |
+
+## Evaluation-Driven Improvements
+
+The initial live LLM implementation achieved 28 successful tasks out of 40. Through iterative testing, AI-assisted implementation improvements and a hybrid execution approach, the final system achieved 34 successful tasks.
+
+| Metric | Initial Live Benchmark | Final Hybrid Benchmark | Improvement |
+|---|---:|---:|---:|
+| Task success rate | 70% | 85% | +15 percentage points |
+| Successful tasks | 28/40 | 34/40 | +6 tasks |
+| Detected constraint violations | 0 | 0 | Maintained |
+| Average latency | 39.51 s | 10.26 s | 74.0% reduction |
+| Average MCP tool calls | 6.75 | 4.725 | 30.0% reduction |
+| Input token consumption | 624,926 | 111,851 | 82.1% reduction |
+
+The final benchmark used Gemini alongside deterministic execution and catalogue recovery. Detailed per-task results, including unsuccessful cases, are available in `final-live-results.json`.
+
+## Live Deployment
+
+- GitHub Repository: https://github.com/amolpallapure-ship-it/twiggy-genie
+- Live Application: https://twiggy-genie-w2iw.onrender.com
+- MCP Endpoint: https://twiggy-genie-w2iw.onrender.com/mcp
+- Evaluation Token Endpoint: POST /api/eval/token
+
+The public evaluation-token endpoint and authenticated MCP Inspector connection have been successfully tested.
+
+## Future Improvements
+
+- Improve catalogue retrieval for complex and multi-constraint requests.
+- Migrate to persistent cloud database infrastructure.
+- Introduce production-grade rate limiting and monitoring.
+- Improve multilingual and voice-based ordering.
+- Implement collaborative group ordering.
+- Expand adversarial testing beyond the supplied evaluation dataset.
+
+## AI Assistance Disclosure
+
+This project was built using substantial AI assistance for architecture, source-code generation, debugging and documentation. My direct contributions included requirement analysis, environment configuration, integration, functional testing, evaluation, troubleshooting, repository management and cloud deployment.
+
+The reported evaluation results are based on actual executed benchmarks. Failed evaluation cases and known implementation limitations have been retained for transparency.
